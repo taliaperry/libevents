@@ -97,6 +97,11 @@ function makeCard(obj) {
         const mediaIcon = getIcon(obj.display_template, obj.format, "hidden");
         card += `<p class="card-text"><small><a class="btn btn-sm btn-outline-secondary" href="{{ page.url | relative_url }}#display_template:${encodeURIComponent(obj.display_template)}">${obj.display_template.toUpperCase().replace("_"," ")} ${mediaIcon}</a></small></p>`;
     }
+
+        // Compound object mini cards
+    if(obj.display_template.includes("compound_object")) {
+        card += `{% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid == page.objectid' %}{% for child in children %}<div class="card theme-primary mb-2"><div class="fs-6"><div class="card-header">{{ child.title | truncatewords: 1 }}</div><div class="card-body p-0"><p class="m-0">{{ child.date}}<br><a href="">linky</a></p></div></div></div>{% endfor %}</div></div>`;
+    }
     
     card += `<hr><a href="${itemHref}" class="btn btn-sm btn-light" title="link to ${obj.title}">View Full Record</a></div></div></div>`;
     return card;
