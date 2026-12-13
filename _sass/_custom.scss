@@ -19,12 +19,18 @@
   font-size: 0.75em;
 }
 
+.card-lil .badge  {
+  position: sticky;
+  float: right;
+  margin: .25em;
+}
+
 .card-lil h4 {
   font-size: 1em;
 }
 
 .card-lil .card-body {
-    padding: 0;
+    padding: .25em;
 }
 
 .card-lil a {
@@ -37,3 +43,5 @@
    -webkit-box-orient: vertical;  
    overflow: hidden;
     }
+
+.hidden { display: none; }

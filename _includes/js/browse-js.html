@@ -70,6 +70,13 @@ var loadingIcon, filterTextBox, browseItemsDiv;
  * Creates HTML card for displaying a collection item
  */
 
+
+  document.getElementById("toggle-minicards").addEventListener("click", () => {
+    document.querySelectorAll(".minicards").forEach(element => {
+      element.classList.toggle("hidden");
+    });
+  });
+
 function makeCard(obj) {
 
 // Filters for compound objects only
@@ -78,13 +85,10 @@ function makeCard(obj) {
     const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3C/svg%3E";
     const itemHref = `{{ '/items/' | relative_url }}${ obj.parent ? obj.parent + ".html#" + obj.id : obj.id + ".html"}`;
     
-    let card = '<div class="item col-lg-4 col-md-6 mb-2"><div class="card">';
+    let card = '<div class="item col-lg-6 mb-2"><div class="card">';
     
     // Title
     card += `<div class="card-body text-center"><h3 class="card-title h4"><a href="${itemHref}" class="text-dark">${obj.title}</a></h3>`;
-
-    // ObjectID temporary
-    card += `<div class="card-body text-center"><h3 class="card-title h4">${obj.id}</h3>`;
     
     // Field data
     card += '<p class="card-text">';
@@ -104,7 +108,7 @@ function makeCard(obj) {
         {% unless forloop.last %}card += '<br>';{% endunless %}
     }
     {% endunless %}{% endfor %}
-    card += '</p><hr>';
+    card += '</p>';
 
 // Add child minis
 var itemChildren = childItems.filter(function(child) {
@@ -113,21 +117,21 @@ var itemChildren = childItems.filter(function(child) {
 
 if (itemChildren.length > 0) {
 
-    card += '<div class="container"><div class="row row-cols-2 g-2">';
+    card += '<div class="minicards"><hr><div class="container"><div class="row row-cols-2 g-2">';
 
     itemChildren.forEach(function(c) {
 
 // Define link within parent page
 var childHref = '{{ "/items/" | relative_url }}' + obj.id + '.html#' + c.id;
 
-    card += '<div class="col"><div class="card card-lil border-info pb-0"><a href="' + childHref + '"><div class="card-body"><span class="badge badge-subtle bg-info rounded-pill">' + c.session_category + '</span><br><h4 class="clippy">' + c.title + '</h4></div></a></div></div>';
+    card += '<div class="col"><div class="card card-lil border-info pb-0"><a href="' + childHref + '"><div class="card-body"><span class="badge badge-subtle bg-info">' + c.session_category + '</span><h4 class="clippy">' + c.title + '</h4></div></a></div></div>';
     });
 
     card += '</div></div>';
 
   }
 
-    card += `</div></div></div></div></div>`;
+    card += `</div></div></div></div></div></div>`;
     return card;
 }
 }
@@ -395,9 +399,6 @@ function updateDisplay(filteredItems, query = "", field = "", startDate = "", en
     // Single DOM update
     browseItemsDiv.innerHTML = '';
     browseItemsDiv.appendChild(fragment);
-    
-    // Update count
-    document.querySelector("#numberOf").innerHTML = `${filteredItems.length} of {{ items | size }} items`;
     
     // Focus active input (only if needed)
     if (query || startDate || endDate) {
@@ -840,6 +841,12 @@ function sorting(jsonObject, keyToSortBy) {
         let y = b[keyToSortBy];
         if (typeof x === 'string') x = x.toUpperCase();
         if (typeof y === 'string') y = y.toUpperCase();
+
+// reverse date sort option from newest to oldest
+if (keyToSortBy === "date") {
+            return ((x == null) - (y == null)) || (y > x) - (x > y);
+        }
+
         return (x == null) ? 1 : (y == null) ? -1 : (x < y) ? -1 : (x > y) ? 1 : 0;
     });
 }

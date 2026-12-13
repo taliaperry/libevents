@@ -4,13 +4,14 @@ layout: page
 custom-foot: js/browse-js.html
 ---
 {%- assign fields = site.data.config-browse -%}
-
 <div class="row mb-2">
     <div class="col-7 col-lg-9">{{ content }}</div>
     <div class="col-5 col-lg-3 text-end text-lg-start">{% if site.data.theme.advanced-search == true %}{% include advanced-search-modal.html %}{% endif %}</div>
 </div>
 <div class="row mb-3 justify-content-center">
     <div class="col-lg-8 text-center">
+        <input type="checkbox" class="btn-check"  id="toggle-minicards"><label class="btn btn-info" for="toggle-minicards">Toggle session visibility</label>
+
         <form role="search" id="browseFilter" onsubmit="submitFilter(); return false;">
             <div class="input-group input-group-lg">
                 {% if site.data.theme.faceted-search == true %}
@@ -70,13 +71,13 @@ custom-foot: js/browse-js.html
             <button class="btn btn-secondary mt-1 dropdown-toggle" type="button" id="browseSortButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 Sort by <span id="sortFilter">Random</span>
             </button>
-            <div class="dropdown-menu browse-sort-menu" aria-labelledby="browseSortButton">
-                <button class="dropdown-item browse-sort-item {% if site.data.theme.default-sort-field == '' %}active{% endif %}" data-filter="random">Random</button>
-                <button class="dropdown-item browse-sort-item" data-filter="title">Title</button>
+            <div class="dropdown-menu browse-sort-menu dropdown-menu-end" aria-labelledby="browseSortButton">
+                <button class="dropdown-item browse-sort-item {% if site.data.theme.default-sort-field == '' %}active{% endif %}" data-filter="random">random order</button>
+                <button class="dropdown-item browse-sort-item" data-filter="title">conference name</button>
                 {% assign sort_options = site.data.config-browse | where_exp: 'i','i.sort_name != nil' %}
                 {% for o in sort_options %}
                 <button class="dropdown-item browse-sort-item" data-filter="{{ o.field | escape }}">{{ o.sort_name }}</button>
-                {% endfor %}
+                {% endfor %} 
             </div>
             <button class="btn btn-outline-secondary filter p-1 d-lg-none float-end" onclick="resetFilter(); return false;" data-filter="">Reset</button>
         </div>
