@@ -7,6 +7,7 @@
 {% unless site.data.theme.faceted-search or site.data.theme.advanced-search %}
 {% include js/browse-simple-js.html %}
 {% else %}
+
 <script>
 /**
  * BROWSE PAGE JAVASCRIPT - Less Janky Version
@@ -45,6 +46,22 @@ var loadingIcon, filterTextBox, browseItemsDiv;
 
 {% include helpers/get-icon.js %}
 
+// Limit children to those with parents
+
+{% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid != nil' %}
+
+// Convert Liquid Jekyll array into JavaScript array
+  var childItems = [
+    {% for child in children %}
+    {
+      "id": {{ child.objectid | jsonify }},
+      "parentid": {{ child.parentid | jsonify }},
+      "title": {{ child.title | jsonify }},
+      "session_category": {{ child.session_category | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+
 // =============================================================================
 // CARD GENERATION
 // =============================================================================
@@ -52,25 +69,22 @@ var loadingIcon, filterTextBox, browseItemsDiv;
 /**
  * Creates HTML card for displaying a collection item
  */
+
 function makeCard(obj) {
+
+// Filters for compound objects only
+    if(obj.display_template.includes("compound_object")) {
+
     const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3C/svg%3E";
     const itemHref = `{{ '/items/' | relative_url }}${ obj.parent ? obj.parent + ".html#" + obj.id : obj.id + ".html"}`;
     
     let card = '<div class="item col-lg-4 col-md-6 mb-2"><div class="card">';
     
-    // Image or icon
-    if(obj.img) {
-        card += `<a href="${itemHref}"><img class="card-img-top lazyload" src="${placeholder}" data-src="${obj.img}" alt="${obj.alt || obj.title}"></a>`;
-    }
-    
     // Title
     card += `<div class="card-body text-center"><h3 class="card-title h4"><a href="${itemHref}" class="text-dark">${obj.title}</a></h3>`;
-    
-    // Icon for items without images
-    if(!obj.img) {
-        const thumbIcon = getIcon(obj.display_template, obj.format, "thumb");
-        if(thumbIcon) card += `<p><a href="${itemHref}">${thumbIcon}</a></p>`;
-    }
+
+    // ObjectID temporary
+    card += `<div class="card-body text-center"><h3 class="card-title h4">${obj.id}</h3>`;
     
     // Field data
     card += '<p class="card-text">';
@@ -90,21 +104,32 @@ function makeCard(obj) {
         {% unless forloop.last %}card += '<br>';{% endunless %}
     }
     {% endunless %}{% endfor %}
-    card += '</p>';
-    
-    // Media type badge
-    if(obj.display_template) {
-        const mediaIcon = getIcon(obj.display_template, obj.format, "hidden");
-        card += `<p class="card-text"><small><a class="btn btn-sm btn-outline-secondary" href="{{ page.url | relative_url }}#display_template:${encodeURIComponent(obj.display_template)}">${obj.display_template.toUpperCase().replace("_"," ")} ${mediaIcon}</a></small></p>`;
-    }
+    card += '</p><hr>';
 
-        // Compound object mini cards
-    if(obj.display_template.includes("compound_object")) {
-        card += `{% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid == page.objectid' %}{% for child in children %}<div class="card theme-primary mb-2"><div class="fs-6"><div class="card-header">{{ child.title | truncatewords: 1 }}</div><div class="card-body p-0"><p class="m-0">{{ child.date}}<br><a href="">linky</a></p></div></div></div>{% endfor %}</div></div>`;
-    }
-    
-    card += `<hr><a href="${itemHref}" class="btn btn-sm btn-light" title="link to ${obj.title}">View Full Record</a></div></div></div>`;
+// Add child minis
+var itemChildren = childItems.filter(function(child) {
+    return child.parentid === obj.id;
+  });
+
+if (itemChildren.length > 0) {
+
+    card += '<div class="container"><div class="row row-cols-2 g-2">';
+
+    itemChildren.forEach(function(c) {
+
+// Define link within parent page
+var childHref = '{{ "/items/" | relative_url }}' + obj.id + '.html#' + c.id;
+
+    card += '<div class="col"><div class="card card-lil border-info pb-0"><a href="' + childHref + '"><div class="card-body"><span class="badge badge-subtle bg-info rounded-pill">' + c.session_category + '</span><br><h4 class="clippy">' + c.title + '</h4></div></a></div></div>';
+    });
+
+    card += '</div></div>';
+
+  }
+
+    card += `</div></div></div></div></div>`;
     return card;
+}
 }
 
 // =============================================================================
