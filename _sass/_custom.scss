@@ -45,3 +45,8 @@
     }
 
 .hidden { display: none; }
+
+.form-check-input:checked {
+    background-color: var(--bs-info);
+    border-color: #000;
+}

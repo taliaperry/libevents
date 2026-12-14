@@ -1,5 +1,5 @@
 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#advancedSearchModal">
-  Advanced<span class="d-none d-md-inline"> Search</span>
+  Advanced Search
 </button>
 <div class="modal fade" id="advancedSearchModal" tabindex="-1">
   <div class="modal-dialog modal-lg">
@@ -47,8 +47,11 @@
                 <select class="form-select form-select-sm field-select" aria-label="Metadata Field">
                     <option value="all">All Fields</option>
                     <option value="title">Title</option>
-                    {% for f in site.data.config-browse %}{% assign cap-field = f.field | capitalize %}
-                    <option value="{{ f.field }}">{{ f.facet_name | default: f.display_name | default: cap-field }}</option>
+                    {% for f in site.data.config-browse %}
+                    <!-- exclude any fields that do not have a facet name from config-browse.csv -->
+                        {% if f.facet_name and f.facet_name != "" %}
+                        <option value="{{ f.field }}">{{ f.facet_name }}</option>
+                        {% endif %}
                     {% endfor %}
                 </select>
             </div>

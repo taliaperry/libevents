@@ -4,16 +4,44 @@ layout: page
 custom-foot: js/browse-js.html
 ---
 {%- assign fields = site.data.config-browse -%}
-<div class="row mb-2">
-    <div class="col-7 col-lg-9">{{ content }}</div>
-    <div class="col-5 col-lg-3 text-end text-lg-start">{% if site.data.theme.advanced-search == true %}{% include advanced-search-modal.html %}{% endif %}</div>
+<div class="row justify-content-end mb-2">
+    <div class="col">{{ content }}</div></div>
+<div class="row justify-content-end mb2">
+    <div class="col">
+        <button class="btn btn-outline-dark filter" onclick="resetFilter(); return false;" data-filter="">Reset all</button>
+    </div>
+    <div class="col text-end"><div class="dropdown">
+            <button class="btn btn-outline-secondary mt-1 dropdown-toggle" type="button" id="browseSortButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Sort by <span id="sortFilter">Random</span>
+            </button>
+            <div class="dropdown-menu browse-sort-menu dropdown-menu-end" aria-labelledby="browseSortButton">
+                <button class="dropdown-item browse-sort-item {% if site.data.theme.default-sort-field == '' %}active{% endif %}" data-filter="random">random order</button>
+                <button class="dropdown-item browse-sort-item" data-filter="title">conference name</button>
+                {% assign sort_options = site.data.config-browse | where_exp: 'i','i.sort_name != nil' %}
+                {% for o in sort_options %}
+                <button class="dropdown-item browse-sort-item" data-filter="{{ o.field | escape }}">{{ o.sort_name }}</button>
+                {% endfor %} 
+            </div>
+        </div></div>
+</div>
+<div class="row justify-content-end mb2">
+    <div class="col text-end">{% include advanced-search-modal.html %}</div>
+</div>
+<div class="row justify-content-end mb2">
+    <div class="col-6 col-sm-5 col-md-4 col-lg-3 text-end ">
+            <!-- toggle for hide/show child sessions -->
+        <div class="form-check form-switch">
+            <!-- float override to get label to appear on left -->
+        <label class="form-check-label fs-6" for="toggle-minicards">Show sessions</label>
+        <input type="checkbox" class="form-check-input ms-1" id="toggle-minicards" style="float: none" checked></div>
+    </div>
 </div>
 <div class="row mb-3 justify-content-center">
-    <div class="col-lg-8 text-center">
-        <input type="checkbox" class="btn-check"  id="toggle-minicards"><label class="btn btn-info" for="toggle-minicards">Toggle session visibility</label>
+    <div class="col text-center">
 
         <form role="search" id="browseFilter" onsubmit="submitFilter(); return false;">
-            <div class="input-group input-group-lg">
+            <!-- d-none hides the search bar but let the filters etc. keep working -->
+            <div class="input-group input-group-lg d-none">
                 {% if site.data.theme.faceted-search == true %}
                 <select class="form-control form-select d-none d-lg-block" id="fieldSelect" style="max-width: 200px;" aria-label="select search field to filter">
                     <option value="all">All Fields</option>
@@ -66,21 +94,7 @@ custom-foot: js/browse-js.html
         <div id="activeFilters" class="mt-2 text-start"></div>
         <div class="h2" id="numberOf" role="status" aria-atomic="true"></div>
     </div>
-    <div class="col-lg-2">
-        <div class="dropdown">
-            <button class="btn btn-secondary mt-1 dropdown-toggle" type="button" id="browseSortButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Sort by <span id="sortFilter">Random</span>
-            </button>
-            <div class="dropdown-menu browse-sort-menu dropdown-menu-end" aria-labelledby="browseSortButton">
-                <button class="dropdown-item browse-sort-item {% if site.data.theme.default-sort-field == '' %}active{% endif %}" data-filter="random">random order</button>
-                <button class="dropdown-item browse-sort-item" data-filter="title">conference name</button>
-                {% assign sort_options = site.data.config-browse | where_exp: 'i','i.sort_name != nil' %}
-                {% for o in sort_options %}
-                <button class="dropdown-item browse-sort-item" data-filter="{{ o.field | escape }}">{{ o.sort_name }}</button>
-                {% endfor %} 
-            </div>
-            <button class="btn btn-outline-secondary filter p-1 d-lg-none float-end" onclick="resetFilter(); return false;" data-filter="">Reset</button>
-        </div>
+    <div class="col-lg-2"> 
        
     </div>
 </div>
