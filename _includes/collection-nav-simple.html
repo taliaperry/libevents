@@ -1,0 +1,31 @@
+{% comment %}
+
+    Collection Navbar.
+
+    Creates a basic nav menu using Bootstrap navbar component, https://getbootstrap.com/docs/5.3/components/navbar/
+    
+    Configured used "_data/config-nav.csv".
+    Typically added to the "_layout/default.html".
+    The color theme options can be set in "theme.yml"
+
+{%- endcomment -%}
+<nav class="navbar navbar-expand {{ site.data.theme.navbar-background | default: 'bg-black' }}" data-bs-theme="{{ site.data.theme.navbar-color | default: 'dark' }}">
+    <div class="container">
+    <div class="container">
+
+        <span class="title">
+            {{ site.title }}
+        </span>
+        
+            <ul class="navbar-nav justify-content-evenly">
+                {%- assign navItems = site.data.config-nav | where_exp: 'item', 'item.display_name and item.dropdown_parent == nil' -%} 
+                {% for nav in navItems %}
+                <li class="nav-item">
+                    <a class="nav-link{% if page.url == nav.stub %} active{% endif %}" {% if page.url == nav.stub %}aria-current="page" {% endif %}href="{{ nav.stub | relative_url }}">{{ nav.display_name }}</a>
+                </li>
+                {%- endfor -%}
+            </ul>
+            
+    </div>
+    </div>
+</nav>
