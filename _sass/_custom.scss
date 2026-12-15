@@ -27,6 +27,12 @@
   margin: .25em;
 }
 
+.card-lil .badge-click  {
+  position: sticky;
+  float: left;
+  margin: .25em;
+}
+
 .card-lil h4 {
   font-size: 1em;
 }
@@ -39,9 +45,25 @@
   color: var(--bs-info);
   }
 
+.card-cal {
+    background-color: transparent;
+    background-image: radial-gradient(
+        var(--bs-info) 1px,
+        transparent 1px
+    );
+    background-size: 1em 1em;
+}
+
 .clippy {
    display: -webkit-box;
    -webkit-line-clamp: 3;
+   -webkit-box-orient: vertical;  
+   overflow: hidden;
+    }
+
+.clippy-1liner {
+   display: -webkit-box;
+   -webkit-line-clamp: 1;
    -webkit-box-orient: vertical;  
    overflow: hidden;
     }
