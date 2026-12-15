@@ -1,0 +1,80 @@
+{% comment %}
+
+    Adds "grandchildren" (secondary child) cards to the modal after jsonifying metadata.
+
+{%- endcomment -%}
+{% assign grandchildren = site.data[site.metadata] | where: "parentid", child.objectid %}
+{% if child.grandchild_count != '0' %}
+  <hr class="my-4">
+  <h4 class="h5 mb-3">Individual presentations from this session</h4>
+  <div id="grandchildren-container-{{ child.objectid }}" class="row row-cols-2 row-cols-md-3 g-2"></div>
+
+<!-- render grandchild metadata JSON  -->
+  <script type="application/json" id="grandchildren-data-{{ child.objectid }}">
+    [
+      {% for gc in grandchildren %}
+        {
+          "objectid": {{ gc.objectid | jsonify }},
+          "title": {{ gc.title | jsonify }},
+          "session_category": {{ gc.session_category | jsonify }},
+          "speaker": {{ gc.speaker | jsonify }},
+          "description": {{ gc.description | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  </script>
+
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Listen for any Bootstrap 5 modal opening on the compound object page
+  document.addEventListener('show.bs.modal', function (event) {
+    const modal = event.target;
+    // CollectionBuilder child modals typically use the child's objectid as the modal ID
+    const childId = modal.id; 
+    const dataScript = document.getElementById(`grandchildren-data-${childId}`);
+    const container = document.getElementById(`grandchildren-container-${childId}`);
+
+    if (!dataScript || !container) return;
+
+    // Prevent re-rendering if the user closes and re-opens the same child modal
+    if (container.dataset.loaded === 'true') return;
+
+    try {
+      const grandchildren = JSON.parse(dataScript.textContent);
+      
+      grandchildren.forEach(gc => {
+        const col = document.createElement('div');
+        col.className = 'col';
+
+
+        // Build optional metadata lines
+        const metaLines = [
+          gc.session_category ? `<small class="text-muted d-block"><strong>Presentation Type:</strong> ${gc.session_category}</small>` : '',
+          gc.speaker ? `<small class="text-muted d-block"><strong>Speaker(s):</strong> ${gc.speaker}</small>` : ''
+        ].join('');
+
+
+
+        col.innerHTML = `
+          <div class="card bg-light h-100 p-1">
+            <div class="card-body">
+
+              <h5 class="card-title h6">${gc.title || gc.objectid}</h5>
+              ${metaLines}
+              ${gc.description ? `<p class="card-text small mt-2">${gc.description}</p>` : ''}
+              
+            </div>
+          </div>
+        `;
+
+        container.appendChild(col);
+      });
+
+      container.dataset.loaded = 'true';
+    } catch (err) {
+      console.error(`Failed to parse grandchild metadata for ${childId}:`, err);
+    }
+  });
+});
+</script>
