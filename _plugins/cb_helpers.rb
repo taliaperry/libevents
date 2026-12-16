@@ -72,7 +72,7 @@ module CollectionBuilderHelperGenerator
             end
           end
         else
-          puts color_text("Error cb_helpers: configured metadata '#{site.config['metadata']}' not found in '_data'.", :yellow)
+          puts color_text("Error cb_helpers: configured metadata '#{site.config['metadata-csv']}' not found in '_data'.", :yellow)
         end
 
       end

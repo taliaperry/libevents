@@ -17,3 +17,7 @@ Gemfile.lock
 # Ignore objects directory to avoid committing binary files (other than demo files)
 # if you would like to commit your objects to github, delete the line below!
 objects/
+_includes/js/pageinit-js.html
+_includes/js/setup-js.html
+assets/lib/papaparse.min.js
+docs/csv-parsing-setup.md
