@@ -6,3 +6,9 @@ date,Date,,,DCTERMS.date,dateCreated
 date_end,through,,,
 description,Description,,,DCTERMS.description,description
 source,Source,,true,,
+source_2,Additional Source,,true,,
+media,Media,,true,,
+publications,Proceedings and Publications,,true,,
+organization,Event Organizers,,,,
+host,Host,,,,
+sponsor,Additional Sponsors,,,,

@@ -10,34 +10,34 @@
   <div id="grandchildren-container-{{ child.objectid }}" class="row row-cols-2 row-cols-md-3 g-2"></div>
 
 <!-- render grandchild metadata JSON  -->
-  <script type="application/json" id="grandchildren-data-{{ child.objectid }}">
-    [
-      {% for gc in grandchildren %}
-        {
-          "objectid": {{ gc.objectid | jsonify }},
-          "title": {{ gc.title | jsonify }},
-          "session_category": {{ gc.session_category | jsonify }},
-          "speaker": {{ gc.speaker | jsonify }},
-          "description": {{ gc.description | jsonify }}
-        }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ]
-  </script>
+      <script type="application/json" id="grandchildren-data-{{ child.objectid }}">
+        [
+          {% for gc in grandchildren %}
+            {
+              "objectid": {{ gc.objectid | jsonify }},
+              "title": {{ gc.title | jsonify }},
+              "session_category": {{ gc.session_category | jsonify }},
+              "speaker": {{ gc.speaker | jsonify }},
+              "description": {{ gc.description | jsonify }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      </script>
 
 {% endif %}
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // Listen for any Bootstrap 5 modal opening on the compound object page
+  // listen for modal opening, using child's objectid
   document.addEventListener('show.bs.modal', function (event) {
     const modal = event.target;
-    // CollectionBuilder child modals typically use the child's objectid as the modal ID
     const childId = modal.id; 
     const dataScript = document.getElementById(`grandchildren-data-${childId}`);
     const container = document.getElementById(`grandchildren-container-${childId}`);
 
     if (!dataScript || !container) return;
 
-    // Prevent re-rendering if the user closes and re-opens the same child modal
+    // prevent re-rendering if re-open
     if (container.dataset.loaded === 'true') return;
 
     try {
@@ -47,14 +47,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const col = document.createElement('div');
         col.className = 'col';
 
-
-        // Build optional metadata lines
+        // add'l metadata lines
         const metaLines = [
           gc.session_category ? `<small class="text-muted d-block"><strong>Presentation Type:</strong> ${gc.session_category}</small>` : '',
           gc.speaker ? `<small class="text-muted d-block"><strong>Speaker(s):</strong> ${gc.speaker}</small>` : ''
         ].join('');
-
-
 
         col.innerHTML = `
           <div class="card bg-light h-100 p-1">
@@ -62,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
               <h5 class="card-title h6">${gc.title || gc.objectid}</h5>
               ${metaLines}
-              ${gc.description ? `<p class="card-text small mt-2">${gc.description}</p>` : ''}
+              ${gc.description ? `<p class="card-text small mt-2 clippy">${gc.description}</p>` : ''}
               
             </div>
           </div>
@@ -73,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       container.dataset.loaded = 'true';
     } catch (err) {
-      console.error(`Failed to parse grandchild metadata for ${childId}:`, err);
+      console.error(`OOPS --- Failed to parse grandchild metadata for ${childId}:`, err);
     }
   });
 });

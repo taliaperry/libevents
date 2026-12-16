@@ -3,6 +3,10 @@
     This allows you to override any CollectionBuilder or Bootstrap CSS without modifying the base theme files directly.
 */
 
+:root {
+    --bs-accent: #be82fa;
+}
+
 .title {
   font-family: "bd-terminal-vf",sans-serif;
   font-size: 2em;
@@ -11,6 +15,11 @@
   display: flex;
   justify-content: center;
   align-items: center; 
+}
+
+a {
+    text-decoration: none;
+    color: var(--bs-accent);
 }
 
 .badge-subtle {

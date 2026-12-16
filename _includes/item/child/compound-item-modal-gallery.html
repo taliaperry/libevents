@@ -101,28 +101,3 @@
     </div>
     {% endfor %}
 </div>
-
-<script>
-function stopMedia(objectid, type) {
-    // stop media based on type
-    if (type == "audio") {
-        const mediaElement = document.querySelector(`#${ objectid } audio`);
-        mediaElement.pause();
-        //mediaElement.currentTime = 0;
-    }
-    if (type == "video") {
-        const mediaElement = document.querySelector(`#${ objectid } video`);
-        mediaElement.pause();
-        //mediaElement.currentTime = 0;   
-    }
-    if (type == "youtube") {
-        const mediaElement = document.querySelector(`#${ objectid } iframe`);
-        const message = JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' });
-        mediaElement.contentWindow.postMessage(message, '*');
-    }
-    if (type == "vimeo") {
-        const mediaElement = document.querySelector(`#${ objectid } iframe`);
-        mediaElement.contentWindow.postMessage('{"method":"pause"}', '*');
-    }
-} 
-</script>
