@@ -7,10 +7,19 @@
     This include requires the Liquid object "child" to be present! The item display requires the compound object item includes in "item/child/".
 
 {% endcomment %}
+
+    <!-- schedule distribution viz -->
+
+<div class="progress progress-stacked progress-alternating mb-5">
+    {% for child in children %}
+  <div class="progress-bar" role="progressbar" style="width: {{ child.length_percent }};" aria-valuemin="0" aria-valuemax="100" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-original-title="{{ child.title }}"><a href="#{{ child.objectid }}Card"> - </a></div>
+  {% endfor %}
+</div>
+
 <div class="row g-2">
     {% for child in children %}
-    <!-- card for each child -->
-    <div class="">
+    <!-- card for each session etc -->
+    <div class="col-12">
 
         <div class="card card-lil border-info card-cal">
             <div class="my-auto">
@@ -19,8 +28,8 @@
                     <span class="badge badge-subtle bg-info">{{ child.session_category }}</span>
 
 
-                <div id="dynamic-container" style="min-height: 15px; height: {{ child.length }}px;">
-                  <h4 class="clippy-1liner">{{ child.title }}</h4>
+                <div>
+                  <h4 class="">{{ child.title }}</h4>
                 </div>
 
                     <!-- child object modal button -->
