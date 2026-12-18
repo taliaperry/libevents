@@ -35,7 +35,7 @@ This started with the most recent December 2026 edition of CB-CSV, which I (Tali
 
 The main structural puzzle was the relationship between parent-child objects would have to be redefined in the following substantial ways:
 
-- displaying child objects on the browse page WITHIN parent objects
+- displaying child objects's metadata on the browse page WITHIN parent objects
 - adding secondary children ("grandchildren") to child modals on parent object pages (all from the same metadata sheet)
 
 The revised framework is not particularly refined when it comes to things like search, but that wasn't a major concern for this particular project (and there are a few easy hacks e.g. aggregating text within a single metadata field of the parent object). 
@@ -48,6 +48,8 @@ Sharing these (sorry, bare bones) docs in the hopes they might be of some use to
 
 Mostly doing the work within the include browse-js.html. 
 Basically doing the same thing as parent objects for children - gotta jsonify the relevant fields. You're then going to need to check to see if the object's display template is a compound_object. If it is, find all the children (filter using the parentid), then build them cards. In my case, I used a modified version of the modal, so the link structure etc. was maintained (cards are linked to open child modal  on parent url). If you have a million child cards in some of your compound objects, it is probably a good idea to add some sort of toggle option to visually turn them on/off (or could do something like a media query if your main concern is screen space).
+
+(Here I started out with cards inside of cards, but went with a cleaner modified progress bar since my objects had different levels of hierarchy, but the principals remain the same.)
 
 ### Grandbabies
 

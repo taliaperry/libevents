@@ -5,21 +5,30 @@ layout: default
 # item-meta adds rich meta markup to the page on production build
 item-meta: true
 ---
+
+<style>
+#maincontent {
+    background-color: transparent;
+    background-image:
+        linear-gradient(var(--bs-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bs-light) 1px, transparent 1px);
+    background-size: .5em .5em;
+}
+</style>
+
 <div class="container py-3">
 
     <h2 class="mb-1">{{ page.title }}</h2>
-        <div class="mb-3">{% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid == page.objectid' %} ({{ children | size }} sessions)</div>
     
     <div class="row justify-content-center">
-        <div class="col-12 col-md-10">
-
-        {{ content }}
-
-        </div>
-
         <div class="col-12 col-md-10" id="metadata">
 
             {% include item/metadata.html %}
+
+        </div>
+        <div class="col-12 col-md-10">
+
+        {{ content }}
 
         </div>
 

@@ -5,8 +5,7 @@
     
 {%- endcomment -%}
 {%- assign fields = site.data.config-metadata | where_exp: 'item', 'item.display_name != nil' -%}
-<div id="item-metadata"><span class="badge badge-subtle bg-info">{{ child.session_category }}</span>
-<h5>{{ child.title }}</h5>
+<div id="item-metadata" class="text-start">
 <p>{{ child.date }} at {{ child.time }} to {{ child.time_end }}</p>
 <p>{{ child.speaker }}</p>
 <p class="small">{{ child.description }}</p>

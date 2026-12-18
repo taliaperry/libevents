@@ -57,7 +57,8 @@ var loadingIcon, filterTextBox, browseItemsDiv;
       "id": {{ child.objectid | jsonify }},
       "parentid": {{ child.parentid | jsonify }},
       "title": {{ child.title | jsonify }},
-      "session_category": {{ child.session_category | jsonify }}
+      "session_category": {{ child.session_category | jsonify }},
+      "length_percent": {{ child.length_percent | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
@@ -88,13 +89,6 @@ var loadingIcon, filterTextBox, browseItemsDiv;
 /**
  * Creates HTML card for displaying a collection item
  */
-
-
-  document.getElementById("toggle-minicards").addEventListener("click", () => {
-    document.querySelectorAll(".minicards").forEach(element => {
-      element.classList.toggle("hidden");
-    });
-  });
 
 function makeCard(obj) {
 
@@ -144,17 +138,22 @@ var itemChildren = childItems.filter(function(child) {
 
 if (itemChildren.length > 0) {
 
-    card += '<div class="minicards"><hr><div class="container"><div class="row row-cols-2 row-cols-md-3 row-cols-lg-2 g-2">';
+    card += '<div class="progress progress-stacked progress-alternating">';
 
     itemChildren.forEach(function(c) {
 
 // Define link within parent page
 var childHref = '{{ "/items/" | relative_url }}' + obj.id + '.html#' + c.id;
 
-    card += '<div class="col"><div class="card card-lil border-info pb-0"><a href="' + childHref + '"><div class="card-body"><span class="badge badge-subtle bg-info">' + c.session_category + '</span><h4 class="clippy">' + c.title + '</h4></div></a></div></div>';
+    card += '<div class="progress-bar" role="progressbar" style="width: ' + c.length_percent + ';" aria-valuemin="0" aria-valuemax="100" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="card" data-bs-title="' + c.title + '">';
+
+if (itemChildren.length > 0) {
+            card += '<a href="' + childHref + '"> - </a></div>';
+        }
+
     });
 
-    card += '</div></div>';
+    card += '</div>';
 
   }
 

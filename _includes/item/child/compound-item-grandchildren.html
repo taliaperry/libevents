@@ -5,8 +5,7 @@
 {%- endcomment -%}
 {% assign grandchildren = site.data[site.metadata] | where: "parentid", child.objectid %}
 {% if child.grandchild_count != '0' %}
-  <hr class="my-4">
-  <h4 class="h5 mb-3">Individual presentations from this session</h4>
+  <h4 class="h5 mt-4 mb-3">Individual talks:</h4>
   <div id="grandchildren-container-{{ child.objectid }}" class="row row-cols-2 row-cols-md-3 g-2"></div>
 
 <!-- render grandchild metadata JSON  -->
@@ -49,15 +48,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // add'l metadata lines
         const metaLines = [
-          gc.session_category ? `<small class="text-muted d-block"><strong>Presentation Type:</strong> ${gc.session_category}</small>` : '',
           gc.speaker ? `<small class="text-muted d-block"><strong>Speaker(s):</strong> ${gc.speaker}</small>` : ''
         ].join('');
 
         col.innerHTML = `
-          <div class="card bg-light h-100 p-1">
+          <div class="card bg-dots h-100 p-1">
             <div class="card-body">
-
+              <span class="badge badge-subtle bg-info">${gc.session_category}</span>
               <h5 class="card-title h6">${gc.title || gc.objectid}</h5>
+
               ${metaLines}
               ${gc.description ? `<p class="card-text small mt-2 clippy">${gc.description}</p>` : ''}
               

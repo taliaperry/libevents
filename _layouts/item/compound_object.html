@@ -8,8 +8,13 @@ custom-foot: js/modal-hash-js.html
 ---
 {% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid == page.objectid' %}
 
-<div class="mb-4 ">
+<div class="mb-3">
+{% if children.size > 0 %}
+
+    <div class="mb-3 fw-bold">{% assign children = site.data[site.metadata] | where_exp: 'item','item.parentid == page.objectid' %} {{ children | size }} sessions:</div>
     
-    {% include item/child/compound-item-modal-gallery.html %}
+    {% include item/child/compound-item-session-gallery.html %}
+{% else %} 
+{% endif %}
 
 </div>

@@ -1,0 +1,103 @@
+{% comment %}
+
+    Creates a gallery of thumbnails images or icons for each child item in a compound object. The thumb defaults to image_thumb or image_small, otherwise an icon is added based on the display_template or format of the child item.
+    
+    Each child item is given a popup modal with full display and metadata information. The display is chosen based on the display_template of the child item.
+
+    This include requires the Liquid object "child" to be present! The item display requires the compound object item includes in "item/child/".
+
+{% endcomment %}
+
+<div class="row g-2">
+    {% for child in children %}
+    <!-- card for each session etc -->
+    <div class="col-12">
+
+        <div class="card card-lil card-cal">
+            <div class="my-auto p-1">
+                <div class="card-body text-center" id="{{ child.objectid }}Card">
+
+                    <span class="badge badge-subtle bg-info">{{ child.session_category }}</span>
+
+                <div>
+                  <h4 class="fw-bold">{{ child.title }}</h4>
+                </div>
+                <div>
+                  {% include item/child/metadata.html %}
+
+                  {% if child.grandchild_count != '0' %}
+                  <p class="text-start mb-0"><a id="item-{{ forloop.index }}"
+                        role="button"
+                        data-bs-toggle="modal"
+                        href="#{{ child.objectid }}"
+                        onclick="window.location.hash='{{ child.objectid }}'">
+                    View {{ child.grandchild_count }} talks from this session
+                  </a></p>
+                  {% else %}
+                  {% endif %}
+                </div>
+
+            <!-- child object modal -->
+            <div class="modal fade" id="{{ child.objectid }}" tabindex="-1" role="dialog" aria-labelledby="{{ child.objectid }}ModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xxl">
+                    <div class="modal-content text-start">
+                        <div class="modal-header ">
+                            <div class="modal-title w-100" id="{{ child.objectid }}ModalLabel">
+                                <div class="row">
+                                            <div class="col-12 text-end pb-3">
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                                                onclick="history.pushState('', '', window.location.pathname)"></button>
+                                            </div>
+                                    {% capture next_index %}{% if forloop.index == forloop.length %}0{% else %}{{ forloop.index0 | plus: 1 }}{% endif %}{% endcapture %}
+                                            {% assign next_index = next_index | times: 1 %}
+                                            {% capture prev_index %}{% if forloop.index0 == 0 %}{{ forloop.length | minus: 1 }}{% else %}{{ forloop.index0 | minus: 1 }}{% endif %}{% endcapture %}
+                                            {% assign prev_index = prev_index | times: 1 %}
+                                            {% capture next_item_id %}{{ children[next_index].objectid }}{% endcapture %}
+                                            {% capture prev_item_id %}{{ children[prev_index].objectid }}{% endcapture %}
+                                            <div class="col-1 col-md-2">
+                                                <button data-bs-target="#{{ prev_item_id }}" data-bs-toggle="modal" onclick="window.location.hash='{{ prev_item_id }}'" class="btn btn-outline-light bg-accent btn-outline-accent btn-sm prev-child-button" >
+                                                    <svg class="bi icon-sprite" role="img" aria-label="Previous Item">
+                                                        <use href="{{ '/assets/css/cb-icons.svg' | relative_url }}#arrow-left"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="col-9 col-md-8 text-center">
+                                                <h3 class="h5">{{ page.title }}
+                                                </h3>
+                                                <h4 class="fw-bold">{{ child.title }}</h4>
+                                            </div>
+                                            <div class="col-1 col-md-2 text-end">
+                                                <button  data-bs-target="#{{ next_item_id }}" data-bs-toggle="modal" onclick="window.location.hash='{{ next_item_id }}'" class="ms-md-5 btn btn-outline-light bg-accent btn-outline-accent btn-sm next-child-button">
+                                                    <svg class="bi icon-sprite" role="img" aria-label="Next Item">                                                        <use href="{{ '/assets/css/cb-icons.svg' | relative_url }}#arrow-right"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            {% include item/child/metadata.html %}
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            {% include item/child/compound-item-grandchildren.html %}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end child modal -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
